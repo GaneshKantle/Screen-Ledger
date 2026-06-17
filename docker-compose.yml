@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: screenledger-postgres
+    environment:
+      POSTGRES_DB: screenledger
+      POSTGRES_USER: screenledger
+      POSTGRES_PASSWORD: screenledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - screenledger-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U screenledger -d screenledger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  screenledger-postgres-data:
+

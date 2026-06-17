@@ -1,0 +1,24 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Environment overrides
+*.env.local
+
+# Backend build output
+screenledger-backend/target/
+
+# Frontend build output
+screenledger-frontend/node_modules/
+screenledger-frontend/dist/
+screenledger-frontend/.vite/
+screenledger-frontend/.env
+screenledger-frontend/.env.local
+
