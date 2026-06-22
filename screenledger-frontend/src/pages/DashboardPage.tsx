@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Card } from "../components/ui/Card";
 import { useAuth } from "../features/auth/auth-context";
 import { getDevices } from "../features/devices/api";
+import { getScreenTimeHistory } from "../features/screen-time/api";
+import { formatScreenTimeDuration, getTodayDateInputValue } from "../features/screen-time/utils";
 import { getCurrentUser } from "../features/user/api";
 
 export function DashboardPage() {
@@ -15,6 +17,10 @@ export function DashboardPage() {
     queryKey: ["devices"],
     queryFn: getDevices,
   });
+  const screenTimeHistoryQuery = useQuery({
+    queryKey: ["screen-time-history"],
+    queryFn: getScreenTimeHistory,
+  });
 
   useEffect(() => {
     if (currentUserQuery.data) {
@@ -23,6 +29,8 @@ export function DashboardPage() {
   }, [currentUserQuery.data, updateUser]);
 
   const resolvedUser = currentUserQuery.data ?? user;
+  const todayKey = getTodayDateInputValue();
+  const todayScreenTime = screenTimeHistoryQuery.data?.find((day) => day.date === todayKey);
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
@@ -45,8 +53,8 @@ export function DashboardPage() {
 
         <p className="max-w-2xl text-sm leading-7 text-slate-600">
           This dashboard now confirms the authenticated client session, the protected React Router
-          surface, the user profile fetch, and the new device management workspace powered by React
-          Query.
+          surface, the user profile fetch, the device inventory workspace, and the new screen time
+          tracking flow powered by React Query.
         </p>
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -62,9 +70,13 @@ export function DashboardPage() {
               detail: "Each authenticated user only sees and manages their own devices.",
             },
             {
-              label: "Security posture",
-              value: "BCrypt + Spring Security",
-              detail: "Passwords stay encrypted and routes stay guarded server-side.",
+              label: "Today screen time",
+              value: todayScreenTime
+                ? formatScreenTimeDuration(todayScreenTime.totalMinutes)
+                : screenTimeHistoryQuery.isLoading
+                  ? "Loading..."
+                  : "0h 0m",
+              detail: "Daily totals are grouped automatically across all tracked devices.",
             },
           ].map((item) => (
             <div className="rounded-[28px] border border-slate-200 bg-slate-50 p-5" key={item.label}>

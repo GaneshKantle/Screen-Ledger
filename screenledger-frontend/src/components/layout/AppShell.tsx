@@ -7,6 +7,7 @@ import { Card } from "../ui/Card";
 const navItems = [
   { to: "/app", label: "Overview", end: true },
   { to: "/app/devices", label: "Devices", end: false },
+  { to: "/app/screen-time", label: "Screen Time", end: false },
   { to: "/app/profile", label: "Profile", end: false },
 ];
 
@@ -26,8 +27,8 @@ export function AppShell() {
                 Authenticated workspace foundation
               </h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                Keep account identity, session security, device inventory, and profile management
-                clean before ledger operations expand.
+                Keep account identity, session security, device inventory, screen time tracking,
+                and profile management clean before ledger operations expand.
               </p>
             </div>
 

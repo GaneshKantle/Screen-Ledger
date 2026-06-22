@@ -5,6 +5,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { ProfilePage } from "../pages/ProfilePage";
 import { RegisterPage } from "../pages/RegisterPage";
+import { ScreenTimePage } from "../pages/ScreenTimePage";
 import { ProtectedRoute } from "../routes/ProtectedRoute";
 import { PublicOnlyRoute } from "../routes/PublicOnlyRoute";
 
@@ -41,6 +42,10 @@ export const router = createBrowserRouter([
       {
         path: "devices",
         element: <DevicesPage />,
+      },
+      {
+        path: "screen-time",
+        element: <ScreenTimePage />,
       },
     ],
   },
